@@ -1,0 +1,135 @@
+:root {
+  --bs-body-font-family:
+    ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, system-ui, sans-serif;
+  --bs-body-bg: #fff7fb;
+  --bs-body-color: #3d2c3e;
+  --bs-secondary-color: #8a6b94;
+  --bs-tertiary-bg: #f9f0fc;
+  --bs-border-color: #efdff6;
+  --bs-secondary-bg-subtle: #efe7ff;
+  --bs-secondary-border-subtle: #b79be8;
+  --bs-secondary-text-emphasis: #4f2b8a;
+  --bs-success-bg-subtle: #e7f6ec;
+  --bs-success-border-subtle: #a7d8b8;
+  --bs-success-text-emphasis: #176b3c;
+  --bs-danger-bg-subtle: #ffe9ec;
+  --bs-danger-border-subtle: #f3b6c0;
+  --bs-danger-text-emphasis: #9e1b46;
+}
+
+h1,
+h2,
+h3 {
+  color: #6b3fa0;
+}
+
+.game-container {
+  max-width: 960px;
+}
+
+.game-card {
+  border: 2px solid #f4d6ea;
+  border-radius: 22px;
+  box-shadow: 0 2px 8px rgba(107, 63, 160, 0.06);
+}
+
+.hash-text {
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.soft-bg,
+.move-chip {
+  background: #fdf0fa;
+  border-color: #e8c4e4;
+}
+
+.move-chip {
+  border: 2px solid #e8c4e4;
+  padding: 0.25rem 0.45rem 0.25rem 0.6rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.move-chip.dragging {
+  opacity: 0.45;
+}
+
+.move-chip.drag-over {
+  background: var(--bs-secondary-bg-subtle);
+  border-color: #9d5ce6;
+}
+
+.order-pill {
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+}
+
+.move-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  line-height: 1.2;
+  padding: 0.15rem 0.25rem;
+  border-radius: 6px;
+}
+
+.move-input:focus {
+  outline: 2px solid var(--bs-secondary-border-subtle);
+  background: #fff;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #e6a8d7;
+  background: #ffeaf6;
+}
+
+.icon-btn:hover {
+  background: #ffd4ec;
+  border-color: #d98bc7;
+}
+
+.del-btn {
+  color: #b5527a;
+}
+
+.del-btn:hover {
+  background: #ffe3ec;
+  color: var(--bs-danger-text-emphasis);
+}
+
+.move-btn {
+  background: #ffe6f2;
+  border: 2px solid #f2b5d4;
+  color: #6e2352;
+  padding: 0.6rem 0.75rem;
+}
+
+.move-btn:hover:not(:disabled) {
+  background: #ffd0e8;
+  border-color: #e99ac3;
+}
+
+.commit-list {
+  min-height: 200px;
+  scrollbar-width: thin;
+  scrollbar-color: #d7bde2 transparent;
+}
+
+@media (min-width: 992px) {
+  .commit-list {
+    contain: size;
+  }
+}
+
+@media (max-width: 991px) {
+  .commit-list {
+    min-height: 0;
+    max-height: 300px;
+  }
+}

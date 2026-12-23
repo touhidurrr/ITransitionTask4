@@ -1,0 +1,87 @@
+@model IndexModel
+
+<section class="card game-card w-100">
+  <div class="card-body p-3 d-flex flex-column gap-2">
+    <h3 class="h6 fw-bold mb-1">3. Verify</h3>
+
+    @if (Model.LastResult is not null)
+    {
+      var r = Model.LastResult;
+      var (alertClass, headline) = r.Outcome switch
+      {
+        RoundOutcome.Win => ("alert-success", "You win!"),
+        RoundOutcome.Lose => ("alert-danger", "You lose"),
+        _ => ("alert-secondary", "Draw")
+      };
+      var playerClass = r.Outcome switch
+      {
+        RoundOutcome.Win => "bg-success-subtle border-success-subtle text-success-emphasis",
+        RoundOutcome.Lose => "bg-danger-subtle border-danger-subtle text-danger-emphasis",
+        _ => "soft-bg"
+      };
+      var cpuClass = r.Outcome switch
+      {
+        RoundOutcome.Lose => "bg-success-subtle border-success-subtle text-success-emphasis",
+        RoundOutcome.Win => "bg-danger-subtle border-danger-subtle text-danger-emphasis",
+        _ => "soft-bg"
+      };
+
+      <div class="alert @alertClass border-2 rounded-4 fw-bold text-center py-2 mb-1" role="status">@headline</div>
+
+      <div class="row g-2 text-center align-items-center mb-1">
+        <div class="col-5">
+          <div class="@playerClass border border-2 rounded-4 p-2">
+            <div class="small text-body-secondary">You</div>
+            <div class="fw-bold text-break">@r.PlayerMove</div>
+          </div>
+        </div>
+        <div class="col-2 small fw-bold text-body-secondary">vs</div>
+        <div class="col-5">
+          <div class="@cpuClass border border-2 rounded-4 p-2">
+            <div class="small text-body-secondary">Computer</div>
+            <div class="fw-bold text-break">@r.ComputerMove</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="small fw-semibold text-body-secondary mb-1">Commit timestamp</div>
+        <div class="bg-body-tertiary border rounded-3 p-2 font-monospace hash-text text-break">
+          <time datetime="@DateTimeOffset.FromUnixTimeMilliseconds(r.CommitTimestampMs).ToString("O")"
+                data-timestamp="@r.CommitTimestampMs">
+            @IndexModel.FormatDate(r.CommitTimestampMs)
+          </time>
+        </div>
+      </div>
+
+      <div>
+        <div class="small fw-semibold text-body-secondary mb-1">Revealed key</div>
+        <div class="bg-body-tertiary border rounded-3 p-2 font-monospace hash-text text-break">@r.KeyHex</div>
+      </div>
+
+      <div>
+        <div class="small fw-semibold text-body-secondary mb-1">Computer move HMAC</div>
+        <div class="bg-body-tertiary border rounded-3 p-2 font-monospace hash-text text-break">@r.HmacHex</div>
+      </div>
+
+      <div class="alert @(r.IsVerified ? "alert-success" : "alert-danger") border-2 rounded-4 small fw-semibold py-2 px-3 mb-0 d-flex align-items-center justify-content-center gap-2" role="status">
+        @if (r.IsVerified)
+        {
+          <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23176b3c&width=16&height=16" width="16" height="16" class="flex-shrink-0" alt="" aria-hidden="true" />
+          <span>HMAC-SHA3-512 verified</span>
+        }
+        else
+        {
+          <img src="https://api.iconify.design/lucide/x-circle.svg?color=%239e1b46&width=16&height=16" width="16" height="16" class="flex-shrink-0" alt="" aria-hidden="true" />
+          <span>HMAC-SHA3-512 mismatch</span>
+        }
+      </div>
+    }
+    else
+    {
+      <p class="text-center small text-body-secondary my-auto py-4 mb-0">
+        Pick a move to reveal the key and verify the HMAC.
+      </p>
+    }
+  </div>
+</section>

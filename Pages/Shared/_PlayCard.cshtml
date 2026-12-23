@@ -1,0 +1,26 @@
+@model IndexModel
+
+<section class="card game-card w-100">
+  <div class="card-body p-3 d-flex flex-column gap-2">
+    <h3 class="h6 fw-bold mb-1">2. Play</h3>
+
+    <form method="post" asp-page-handler="Play" class="row g-2">
+      <partial name="_StateInputs" />
+      <input type="hidden" name="RoundId" value="@Model.RoundId" />
+
+      @foreach (var move in Model.Moves)
+      {
+        <div class="col-6">
+          <button type="submit" name="move" value="@move" class="btn move-btn w-100 rounded-4 fw-semibold" @(Model.CanPlay ? "" : "disabled")>
+            @move
+          </button>
+        </div>
+      }
+    </form>
+
+    @if (!Model.CanPlay)
+    {
+      <p class="small text-body-secondary mb-0">Fix the moves list to enable play.</p>
+    }
+  </div>
+</section>

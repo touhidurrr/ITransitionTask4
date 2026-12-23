@@ -1,0 +1,28 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Generalized Rock Paper Scissors";
+}
+
+<main class="container py-3 game-container">
+  <h1 class="h4 fw-bold mb-2">Generalized Rock Paper Scissors</h1>
+
+  @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+  {
+    <div class="alert alert-danger rounded-4" role="alert">@Model.ErrorMessage</div>
+  }
+
+  <partial name="_MovesCard" />
+
+  <div class="row g-3 align-items-stretch">
+    <div class="col-12 col-lg-4 d-flex">
+      <partial name="_CommitCard" />
+    </div>
+    <div class="col-12 col-lg-4 d-flex">
+      <partial name="_PlayCard" />
+    </div>
+    <div class="col-12 col-lg-4 d-flex">
+      <partial name="_VerifyCard" />
+    </div>
+  </div>
+</main>

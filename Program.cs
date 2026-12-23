@@ -1,11 +1,13 @@
-using ITransitionTask4;
-
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddRazorPages();
-builder.Services.AddSingleton<RoundStore>();
+builder.Services.AddMemoryCache(options => options.SizeLimit = 10_000);
 
 var app = builder.Build();
-app.UseDefaultFiles();
-app.UseStaticFiles();
-app.MapRazorPages();
+
+app.UseRouting();
+app.MapStaticAssets();
+app.MapRazorPages()
+   .WithStaticAssets();
+
 app.Run();
