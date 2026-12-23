@@ -12,3 +12,4 @@ processes = ["app"]
 
 [[vm]]
 size = "shared-cpu-1x"
+memory = "256mb"
